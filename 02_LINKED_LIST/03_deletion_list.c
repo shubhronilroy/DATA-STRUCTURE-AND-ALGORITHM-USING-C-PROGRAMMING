@@ -68,42 +68,39 @@ struct node *delete_at_beginning(struct node *head)
 // function to delete the node at the last of the linked list
 struct node *delete_at_last(struct node *head)
 {
-    struct node *prevnode; 
-    struct node *temp=head;
-    while(temp->next!=NULL)
+    struct node *prevnode;
+    struct node *temp = head;
+    while (temp->next != NULL)
     {
-        prevnode=temp;
-        temp=temp->next;
-
+        prevnode = temp;
+        temp = temp->next;
     }
-    if(temp==NULL)
+    if (temp == NULL)
     {
-        head=NULL;
+        head = NULL;
     }
     else
     {
-        prevnode->next=NULL;
+        prevnode->next = NULL;
     }
     free(temp);
     return head;
 }
 // function to delete the new node at the pos we entered
-struct node *delete_at_pos(struct node *head,int pos)
+struct node *delete_at_pos(struct node *head, int pos)
 {
     struct node *nextnode;
-    struct node *temp=head;
-    int i=1;
-    while(i<pos-1)
+    struct node *temp = head;
+    int i = 1;
+    while (i < pos - 1)
     {
-        temp=temp->next;
+        temp = temp->next;
         i++;
     }
-    nextnode=temp->next;
-    temp->next=nextnode->next;
+    nextnode = temp->next;
+    temp->next = nextnode->next;
     free(nextnode);
     return head;
-
-
 }
 int main()
 {
@@ -139,7 +136,7 @@ int main()
     scanf("%d", &choice);
     if (choice == 1)
     {
-        head=delete_at_beginning(head);
+        head = delete_at_beginning(head);
     }
     printf("updated list after deletion at beginning :");
     print_list(head);
@@ -148,7 +145,7 @@ int main()
     scanf("%d", &choice);
     if (choice == 1)
     {
-        head=delete_at_last(head);
+        head = delete_at_last(head);
     }
     printf("updated list after deletion at last :");
     print_list(head);
@@ -159,13 +156,14 @@ int main()
     if (choice == 1)
     {
         printf("enter the position :");
-        scanf("%d",&pos);
-        if(pos>count_node(head))
+        scanf("%d", &pos);
+        if (pos > count_node(head))
         {
             printf("invalid pos");
         }
-        else{
-        head=delete_at_pos(head,pos);
+        else
+        {
+            head = delete_at_pos(head, pos);
         }
     }
     printf("updated list after deletion at last :");
