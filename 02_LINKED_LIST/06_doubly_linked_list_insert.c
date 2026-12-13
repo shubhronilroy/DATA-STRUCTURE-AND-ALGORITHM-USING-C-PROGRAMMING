@@ -68,16 +68,16 @@ struct node *insert_at_pos(struct node *head, int value, int pos)
     struct node *newnode = create_node(value);
     struct node *temp = head;
     int i = 1;
-    while (i < pos-1)
+    while (i < pos - 1)
     {
         temp = temp->next;
         i++;
     }
-    
+
     newnode->prev = temp;
-    newnode->next=temp->next;
-    temp->next=newnode;
-    newnode->next->prev=newnode;
+    newnode->next = temp->next;
+    temp->next = newnode;
+    newnode->next->prev = newnode;
     return newnode;
 }
 
@@ -146,7 +146,7 @@ int main()
         printf("enter the data  :");
         scanf("%d", &value);
         printf("enter the position u want to enter the value :");
-        scanf("%d",&pos);
+        scanf("%d", &pos);
 
         newnode = insert_at_pos(head, value, pos);
     }
