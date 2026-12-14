@@ -37,20 +37,20 @@ void print_list(struct node *head)
     printf("NULL");
 }
 
-// function to insert the new node at the beginning of the doubly linked list
+// function to delete the new node at the beginning of the doubly linked list
 struct node *delete_at_beginning(struct node *head)
 {
-    if(head==NULL)
+    if (head == NULL)
     {
         printf("empty list");
     }
-    struct node *temp=head;
-    head=head->next;
-    head->prev=NULL;
+    struct node *temp = head;
+    head = head->next;
+    head->prev = NULL;
     return head;
 }
 
-// function to insert the new node at the end of the doubly liked list
+// function to delete the new node at the end of the doubly liked list
 struct node *delete_at_last(struct node *head)
 {
     struct node *temp = head;
@@ -58,29 +58,28 @@ struct node *delete_at_last(struct node *head)
     {
         temp = temp->next;
     }
-    temp->prev->next=NULL;
-    temp->prev=NULL;
+    temp->prev->next = NULL;
+    temp->prev = NULL;
     free(temp);
     return head;
 }
 
-// function to insert newnode at a specific position of the linked list
-struct node *delete_at_pos(struct node *head,int pos)
+// function to delete newnode at a specific position of the linked list
+struct node *delete_at_pos(struct node *head, int pos)
 {
     struct node *temp = head;
-    struct node *ptr=head;
+    struct node *ptr = head;
     int i = 1;
     while (i < pos)
     {
-        ptr=temp;
+        ptr = temp;
         temp = temp->next;
         i++;
     }
-
-    temp->prev->next=temp->next;
-    temp->next->prev=temp->prev;
-    temp->prev=NULL;
-    temp->next=NULL;
+    temp->prev->next = temp->next;
+    temp->next->prev = temp->prev;
+    temp->prev = NULL;
+    temp->next = NULL;
     free(temp);
     return head;
 }
@@ -137,14 +136,14 @@ int main()
 
     int pos;
 
-    printf("Do you want to delete at the end of the list(0/1)? ");
+    printf("Do you want to delete at any pos of the list(0/1)? ");
     scanf("%d", &choice);
     if (choice == 1)
     {
         printf("enter the position u want to enter the value :");
         scanf("%d", &pos);
 
-        newnode = delete_at_pos(head,pos);
+        newnode = delete_at_pos(head, pos);
     }
     printf("the updated linked list :");
     print_list(head);
